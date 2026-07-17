@@ -1255,11 +1255,11 @@ func (s *Supervisor) addSpecialConfigFiles() []string {
 func (s *Supervisor) composeNoopPipeline() ([]byte, error) {
 	var cfg bytes.Buffer
 
-	if !s.isFeatureGateSupported(AllowNoPipelinesFeatureGate) {
-		err := s.noopPipelineTemplate.Execute(&cfg, map[string]any{})
-		if err != nil {
-			return nil, err
-		}
+	err := s.noopPipelineTemplate.Execute(&cfg, map[string]any{
+		"IncludeNopPipeline": !s.isFeatureGateSupported(AllowNoPipelinesFeatureGate),
+	})
+	if err != nil {
+		return nil, err
 	}
 
 	return cfg.Bytes(), nil
