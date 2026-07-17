@@ -1,10 +1,20 @@
+{{- if .IncludeNopPipeline }}
 receivers:
   nop:
 exporters:
   nop:
+{{- end }}
 
+# Internal telemetry is disabled so the noop collector doesn't bind the default
+# metrics reader on localhost:8888 - required on hosts that disallow TCP
+# listeners (e.g. Android Automotive).
 service:
+{{- if .IncludeNopPipeline }}
   pipelines:
     traces:
       receivers: [nop]
       exporters: [nop]
+{{- end }}
+  telemetry:
+    metrics:
+      level: none
